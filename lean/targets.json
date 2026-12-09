@@ -24,6 +24,30 @@
           "value": "该等式证明定理 2.4 的构造在每个正整数列数下都达到最优，并给出由列数直接计算最小权重的公式。"
         }
       },
+      "review": {
+        "boundary_cases": "The second path at n = 1 has no edges. The remaining P₃ admits middle weight two and endpoint weights zero. Width zero is excluded, and no extra hypotheses distinguish even and odd widths.",
+        "correspondence": {
+          "conclusion": "The target asserts that the least total feasible weight equals the floor of 3n/2 plus one. Natural division implements the floor.",
+          "correspondence": "Relabel each Fin coordinate by adding one. Its product graph has exactly the paper's horizontal and vertical edges. The loopless open-neighbor sum plus the center is the closed-neighborhood sum. Pointwise clamping at two proves that the bounded and general nonnegative weight conventions have equal minima.",
+          "definitions": "Section 1 gives the Cartesian product of paths. The abstract and Section 4 specify weights in {0,1,2}, a threshold of two on every closed neighborhood, and minimization of the total vertex weight.",
+          "hypotheses": "The first dimension is exactly three. The second is any positive integer, expressed by n : ℕ and 1 ≤ n.",
+          "reviewer": "site-review-awZnrga0WHWOQVKtHxDfGjOWXFWqa5_XTq9vf_WbktU",
+          "scope": "The complete equality of Conjecture 2.5 includes width one and both parities. Theorem 2.4 is the authors' upper bound, Remark 2.6 is their algorithmic evidence, and the later fixed TrureTuring result yields both bounds. Conjecture 3.7 concerns four rows and widths n ≥ 49.",
+          "source_statement": "Conjecture 2.5 on printed p. 11 of Lee and Liu's arXiv:2502.00134v1 asks for the exact value floor(3n/2)+1 of the integer {2}-domination number of the three-row grid at every positive integer width."
+        },
+        "dependencies": "Mathlib pathGraph and boxProd implement the source graph, neighborFinset enumerates adjacent vertices, finite sums compute weights, and Nat sInf gives the minimum. The Lean target has Mathlib imports. The proof independently uses the fixed TrureTuring declaration.",
+        "domains": "The vertices are Fin 3 × Fin n and weights are naturals bounded by two. The minimum ranges over natural totals realized by assignments meeting all closed-neighborhood inequalities.",
+        "evidence": {
+          "audit_sha256": "ed39847731d86dca55b92bf8b84b3fe3f19e1fe4dd884ba8191b0d83b6e6a536",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e988de67f1680677b7e5bdbe5fe7d37c02d18467f8b94b1e4dd106708ce7b39a"
+        },
+        "nonvacuity": "Constant weight two is feasible because each closed neighborhood contains its center. The nonempty set of feasible natural weights has a least member, so its infimum denotes an attained minimum.",
+        "preparer": "site-publication-f45dca987def579bb08e6c877a69cd89b8b5c57b",
+        "reviewer": "site-review-awZnrga0WHWOQVKtHxDfGjOWXFWqa5_XTq9vf_WbktU",
+        "source_sha256": "cea333aa08ce06983cd37923f9d2a6b556644914e243b45ea5ab0d6226bbba49",
+        "target_digest": "a1452fa4a066f962f49dfd1387bb6177495f6eb9267fc88dac33e08a7d0c4226"
+      },
       "source": {
         "authors": [
           "Jia-Ying Lee",
@@ -35,7 +59,7 @@
         "revision": "f45dca987def579bb08e6c877a69cd89b8b5c57b",
         "sha256": "cea333aa08ce06983cd37923f9d2a6b556644914e243b45ea5ab0d6226bbba49"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a1452fa4a066f962f49dfd1387bb6177495f6eb9267fc88dac33e08a7d0c4226"
     }
   }

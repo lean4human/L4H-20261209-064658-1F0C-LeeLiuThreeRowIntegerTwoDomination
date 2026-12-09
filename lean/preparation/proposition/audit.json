@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 1 the second path has one vertex and no edges, so the Cartesian product is the three-vertex path.",
+      "clause": "grid",
+      "conclusion": "Mathlib's Cartesian product agrees with the source adjacency along each path, so the two grids agree up to vertex relabeling.",
+      "definitions": "Adding one to each Fin coordinate identifies vertices with the labels in Section 1. Two vertices are adjacent when just one coordinate changes by one.",
+      "dependencies": "SimpleGraph.pathGraph_adj gives adjacency of consecutive indices, and SimpleGraph.boxProd_adj changes one coordinate at a time.",
+      "hypotheses": "The application leeLiuGammaTwo 3 n fixes the row dimension, and 1 ≤ n enforces positive width.",
+      "nonvacuity": "Each positive n gives exactly 3n vertices. In particular, the vertex domain has an actual row and column index.",
+      "quantifiers": "Section 1 defines the family for positive dimensions m and n. Conjecture 2.5 fixes m to 3 and quantifies over n.",
+      "scope_and_credit": "This is the grid of Section 1, printed pp. 1–3, specialized to the dimensions in Lee and Liu's Conjecture 2.5 on p. 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Clamping acts as the identity on 0, 1 and 2, and sends all larger natural values to two.",
+      "clause": "vertex-values",
+      "conclusion": "Clamping preserves each feasible neighborhood sum. If some value was at least two, it contributes two after clamping. Otherwise the sum is unchanged. Total weight can only decrease.",
+      "definitions": "The Lean codomain is ℕ and the pointwise bound cuts it down to exactly the three values 0, 1 and 2.",
+      "dependencies": "Order on ℕ supplies the pointwise bound, and monotonicity of finite sums gives the weight comparison under clamping.",
+      "hypotheses": "Any nonnegative assignment in the Section 1 convention may be clamped by replacing f(v) with min(f(v), 2).",
+      "nonvacuity": "The constant-two assignment is feasible in both conventions because every closed neighborhood contains its center.",
+      "quantifiers": "For every vertex in Fin m × Fin n, the conjunct bounds the value of the same function f.",
+      "scope_and_credit": "The abstract and Section 4 on p. 18 give the bounded convention. Section 1 on p. 3 uses arbitrary nonnegative values, which give the same minimum by clamping.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Boundary vertices contribute their existing neighbors. At n = 1 there are no horizontal neighbors and the center value is still counted.",
+      "clause": "closed-neighborhood",
+      "conclusion": "The Lean sum is exactly the sum over N[v], with each eligible vertex counted once, and the threshold is two.",
+      "definitions": "The finite set neighborFinset enumerates open neighbors. In a loopless simple graph, adding the center gives its disjoint union with that set.",
+      "dependencies": "SimpleGraph.mem_neighborFinset characterizes the open-neighbor set, and looplessness excludes the center from it.",
+      "hypotheses": "The grid is finite and simple. The total uses natural weights and includes the value of the center in each test.",
+      "nonvacuity": "For width one, placing two at the middle row and zero at the endpoints satisfies all three closed-neighborhood inequalities.",
+      "quantifiers": "The inequality holds at every vertex for the chosen function, including each grid boundary vertex.",
+      "scope_and_credit": "Section 1 on p. 3 and Section 4 on p. 18 give the neighborhood inequality used throughout the Lee–Liu paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For width one the assignment (0,2,0) has weight two, and the neighborhood at either endpoint forces total weight at least two.",
+      "clause": "minimum-weight",
+      "conclusion": "The natural infimum is the least feasible total weight. An equality for it specifies both a feasible value and a bound on every feasible weight.",
+      "definitions": "The big-operator sum ranges over all grid vertices. The set given to sInf contains the actual total weights.",
+      "dependencies": "Finite-type summation computes vertex totals, and the natural-number lattice supplies the least-element property of sInf.",
+      "hypotheses": "The constant-two function makes the weight set nonempty. Natural numbers are well ordered, so the infimum of this set is attained.",
+      "nonvacuity": "Constant two works in every positive width and gives weight 6n, supplying a concrete member of the weight set.",
+      "quantifiers": "A natural weight belongs to the set exactly when some feasible assignment across the whole grid realizes it.",
+      "scope_and_credit": "Section 1 on p. 3 and Section 4 on p. 18 define the invariant by this optimization. Theorem 2.4 provides the sharper feasible weights.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width one is included and width zero is excluded, matching the original conjecture statement.",
+      "clause": "positive-widths",
+      "conclusion": "The equality is asserted at each allowed width with the first path fixed at three vertices.",
+      "definitions": "Width is the number of vertices of the second path, as in the labeling of the source grid.",
+      "dependencies": "Lean uses the standard order on ℕ and the Fin n index type to represent the width parameter.",
+      "hypotheses": "The only width condition is 1 ≤ n. There is no parity constraint or upper cutoff.",
+      "nonvacuity": "Width one provides an instance of the hypothesis, and the paper's construction gives feasible weights in every positive width.",
+      "quantifiers": "The outer universal quantifier ranges over all natural n, with the implication selecting exactly the positive integers.",
+      "scope_and_credit": "The phrase 'For positive integer n' in Conjecture 2.5 on p. 11 gives the full width range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2k the right side is 3k+1, and for n = 2k+1 it is 3k+2. At n = 1 it is two.",
+      "clause": "exact-value",
+      "conclusion": "At each n the statement asserts the full equality, hence both upper and lower bounds for the minimum.",
+      "definitions": "For 3n ≥ 0, division of naturals by two returns the floor of the rational quotient. The addition of one is outside the quotient.",
+      "dependencies": "The target uses natural division and equality. The fixed proof transports the bounded predicate by equality of adjacency finsets, then applies TrureTuring's result.",
+      "hypotheses": "The left side is the minimum feasible integer {2}-domination weight on the Cartesian product of paths.",
+      "nonvacuity": "Theorem 2.4 builds an assignment of the displayed weight. The later fixed Lean theorem proves the uniform lower bound and assembles the equality.",
+      "quantifiers": "The equality applies for each positive width under the preceding universal quantifier and implication.",
+      "scope_and_credit": "Lee and Liu's Theorem 2.4 on pp. 10–11 establishes the upper bound. Remark 2.6 reports algorithmic evidence. The pinned TrureTuring result settles Conjecture 2.5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e988de67f1680677b7e5bdbe5fe7d37c02d18467f8b94b1e4dd106708ce7b39a",
+  "repository": "lean4human/L4H-20261209-064658-1F0C-LeeLiuThreeRowIntegerTwoDomination",
+  "reviewer_operation": "site-review-awZnrga0WHWOQVKtHxDfGjOWXFWqa5_XTq9vf_WbktU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchors cover the grid, the vertex value domain, the closed-neighborhood constraint, the minimum total weight, the positive-width quantifier and the exact floor equality in Lee and Liu's arXiv:2502.00134v1. Clamping at two reconciles Section 1 with the bounded convention in the abstract and Section 4. The whole of Conjecture 2.5 is represented, including the matching lower bound that the paper leaves open after Theorem 2.4 and Remark 2.6. The distinct four-row Conjecture 3.7 uses its own dimensions, formula and width range.",
+  "source_digest": "cea333aa08ce06983cd37923f9d2a6b556644914e243b45ea5ab0d6226bbba49",
+  "target_id": "proposition"
+}

@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G_{3,n}=P_3\\square P_n$, where $P_k$ is the path on $k$ vertices and $\\square$ is the Cartesian product of graphs.",
+      "id": "grid",
+      "lean_fragment": "abbrev leeLiuGrid (m n : ℕ) : SimpleGraph (Fin m × Fin n) :=\n  (SimpleGraph.pathGraph m).boxProd (SimpleGraph.pathGraph n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An integer $\\{2\\}$-dominating function is a map $f\\colon V(G_{3,n})\\to\\{0,1,2\\}$",
+      "id": "vertex-values",
+      "lean_fragment": "def leeLiuTwoDominating (m n : ℕ) (f : Fin m × Fin n → ℕ) : Prop :=\n  (∀ v, f v ≤ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each vertex $v$, let $N[v]$ denote its closed neighborhood, consisting of $v$ and every vertex adjacent to $v$. An integer $\\{2\\}$-dominating function is a map $f\\colon V(G_{3,n})\\to\\{0,1,2\\}$ such that $\\sum_{u\\in N[v]}f(u)\\ge 2$ for every vertex $v$.",
+      "id": "closed-neighborhood",
+      "lean_fragment": "∀ v, 2 ≤ f v + ∑ u ∈ (leeLiuGrid m n).neighborFinset v, f u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\gamma_{\\{2\\}}(G_{3,n})$ is the minimum of $\\sum_{v\\in V(G_{3,n})} f(v)$ over these functions.",
+      "id": "minimum-weight",
+      "lean_fragment": "noncomputable def leeLiuGammaTwo (m n : ℕ) : ℕ :=\n  sInf {w | ∃ f, leeLiuTwoDominating m n f ∧ ∑ v, f v = w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$, the integer $\\{2\\}$-domination number of the three-row grid satisfies",
+      "id": "positive-widths",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → leeLiuGammaTwo 3 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\gamma_{\\{2\\}}(G_{3,n})=\\left\\lfloor\\frac{3n}{2}\\right\\rfloor+1.$$",
+      "id": "exact-value",
+      "lean_fragment": "leeLiuGammaTwo 3 n = 3 * n / 2 + 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f45dca987def579bb08e6c877a69cd89b8b5c57b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the full equality for three rows, with the feasible vertex weights and their attained minimum defined explicitly.",
+      "credit": "Jia-Ying Lee and Chia-An Liu proposed Conjecture 2.5 and proved its upper bound in arXiv:2502.00134v1. The separately credited TrureTuring theorem proves the equality for all positive widths.",
+      "motivation": "Theorem 2.4 supplies constructions at every positive width. Equality determines when their weights are optimal and gives the exact integer {2}-domination number directly from the width.",
+      "statement": "Prove that for every positive integer $n$, the integer $\\{2\\}$-domination number of the three-row grid satisfies\n\n$$\\gamma_{\\{2\\}}(G_{3,n})=\\left\\lfloor\\frac{3n}{2}\\right\\rfloor+1.$$",
+      "title": "Lee–Liu Conjecture 2.5 on the integer {2}-domination number of three-row grids"
+    },
+    "zh": {
+      "contribution": "Lean 目标固定三行网格与每个正整数列数，明确给出可行顶点权重的条件及其总权重最小值，陈述完整等式。",
+      "credit": "Jia-Ying Lee 与 Chia-An Liu 在 arXiv:2502.00134v1 提出猜想 2.5 并证明上界。完整等式由另行署名的 TrureTuring 定理证明。",
+      "motivation": "定理 2.4 给出每个正整数列数下的构造。该等式刻画这些构造的最优性，并允许直接用列数计算整数二支配数。",
+      "statement": "证明对每个正整数 $n$，三行网格图的整数 $\\{2\\}$-支配数满足\n\n$$\\gamma_{\\{2\\}}(G_{3,n})=\\left\\lfloor\\frac{3n}{2}\\right\\rfloor+1.$$",
+      "title": "Lee–Liu 关于三行网格图整数 {2}-支配数的猜想 2.5"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-064658-1F0C-LeeLiuThreeRowIntegerTwoDomination",
+  "review_scope": {
+    "boundary_cases": "The second path at n = 1 has no edges. The remaining P₃ admits middle weight two and endpoint weights zero. Width zero is excluded, and no extra hypotheses distinguish even and odd widths.",
+    "correspondence": {
+      "conclusion": "The target asserts that the least total feasible weight equals the floor of 3n/2 plus one. Natural division implements the floor.",
+      "correspondence": "Relabel each Fin coordinate by adding one. Its product graph has exactly the paper's horizontal and vertical edges. The loopless open-neighbor sum plus the center is the closed-neighborhood sum. Pointwise clamping at two proves that the bounded and general nonnegative weight conventions have equal minima.",
+      "definitions": "Section 1 gives the Cartesian product of paths. The abstract and Section 4 specify weights in {0,1,2}, a threshold of two on every closed neighborhood, and minimization of the total vertex weight.",
+      "hypotheses": "The first dimension is exactly three. The second is any positive integer, expressed by n : ℕ and 1 ≤ n.",
+      "reviewer": "site-review-awZnrga0WHWOQVKtHxDfGjOWXFWqa5_XTq9vf_WbktU",
+      "scope": "The complete equality of Conjecture 2.5 includes width one and both parities. Theorem 2.4 is the authors' upper bound, Remark 2.6 is their algorithmic evidence, and the later fixed TrureTuring result yields both bounds. Conjecture 3.7 concerns four rows and widths n ≥ 49.",
+      "source_statement": "Conjecture 2.5 on printed p. 11 of Lee and Liu's arXiv:2502.00134v1 asks for the exact value floor(3n/2)+1 of the integer {2}-domination number of the three-row grid at every positive integer width."
+    },
+    "dependencies": "Mathlib pathGraph and boxProd implement the source graph, neighborFinset enumerates adjacent vertices, finite sums compute weights, and Nat sInf gives the minimum. The Lean target has Mathlib imports. The proof independently uses the fixed TrureTuring declaration.",
+    "domains": "The vertices are Fin 3 × Fin n and weights are naturals bounded by two. The minimum ranges over natural totals realized by assignments meeting all closed-neighborhood inequalities.",
+    "nonvacuity": "Constant weight two is feasible because each closed neighborhood contains its center. The nonempty set of feasible natural weights has a least member, so its infimum denotes an attained minimum.",
+    "preparer": "site-publication-f45dca987def579bb08e6c877a69cd89b8b5c57b",
+    "reviewer": "site-review-awZnrga0WHWOQVKtHxDfGjOWXFWqa5_XTq9vf_WbktU",
+    "source_sha256": "cea333aa08ce06983cd37923f9d2a6b556644914e243b45ea5ab0d6226bbba49",
+    "target_digest": "a1452fa4a066f962f49dfd1387bb6177495f6eb9267fc88dac33e08a7d0c4226"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jia-Ying Lee",
+      "Chia-An Liu"
+    ],
+    "locator": "Section 2, Conjecture 2.5 and Remark 2.6, printed p. 11. See the abstract and Section 4 for the bounded definition.",
+    "path": "README.md",
+    "prior_credit": "Jia-Ying Lee and Chia-An Liu proposed the equality in Conjecture 2.5 and established its upper bound in Theorem 2.4. TrureTuring proves the equality for every positive width in D5.S3.Combinatorics.Graph.Domination.LeeLiuThreeRowIntegerDomination.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "f45dca987def579bb08e6c877a69cd89b8b5c57b",
+    "sha256": "cea333aa08ce06983cd37923f9d2a6b556644914e243b45ea5ab0d6226bbba49"
+  },
+  "source_digest": "cea333aa08ce06983cd37923f9d2a6b556644914e243b45ea5ab0d6226bbba49",
+  "sources": {
+    "README.md": {
+      "sha256": "cea333aa08ce06983cd37923f9d2a6b556644914e243b45ea5ab0d6226bbba49"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.Prod\nimport Mathlib.Order.Lattice.Nat\n\nopen scoped BigOperators\n\n/-- The Cartesian product of paths on `m` and `n` vertices. -/\nabbrev leeLiuGrid (m n : ℕ) : SimpleGraph (Fin m × Fin n) :=\n  (SimpleGraph.pathGraph m).boxProd (SimpleGraph.pathGraph n)\n\n/-- The vertex values are at most two, and each closed neighborhood has weight at least two. -/\ndef leeLiuTwoDominating (m n : ℕ) (f : Fin m × Fin n → ℕ) : Prop :=\n  (∀ v, f v ≤ 2) ∧ ∀ v, 2 ≤ f v + ∑ u ∈ (leeLiuGrid m n).neighborFinset v, f u\n\n/-- The minimum total weight of an integer `{2}`-dominating function. -/\nnoncomputable def leeLiuGammaTwo (m n : ℕ) : ℕ :=\n  sInf {w | ∃ f, leeLiuTwoDominating m n f ∧ ∑ v, f v = w}\n\n/-- Lee–Liu Conjecture 2.5 for every positive width. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → leeLiuGammaTwo 3 n = 3 * n / 2 + 1\n",
+    "state": "preparing",
+    "target_digest": "a1452fa4a066f962f49dfd1387bb6177495f6eb9267fc88dac33e08a7d0c4226"
+  },
+  "target_id": "proposition"
+}
