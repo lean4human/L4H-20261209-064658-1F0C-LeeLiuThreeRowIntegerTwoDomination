@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-064658-1F0C-LeeLiuThreeRowIntegerTwoDomination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every positive integer $n$, the integer $\\{2\\}$-domination number of the three-row grid satisfies\n\n$$\\gamma_{\\{2\\}}(G_{3,n})=\\left\\lfloor\\frac{3n}{2}\\right\\rfloor+1.$$",
+          "title": "Lee–Liu Conjecture 2.5 on the integer {2}-domination number of three-row grids",
+          "value": "The equality makes the construction in Theorem 2.4 optimal at every positive width and gives the minimum weight directly from the width."
+        },
+        "zh": {
+          "statement": "证明对每个正整数 $n$，三行网格图的整数 $\\{2\\}$-支配数满足\n\n$$\\gamma_{\\{2\\}}(G_{3,n})=\\left\\lfloor\\frac{3n}{2}\\right\\rfloor+1.$$",
+          "title": "Lee–Liu 关于三行网格图整数 {2}-支配数的猜想 2.5",
+          "value": "该等式证明定理 2.4 的构造在每个正整数列数下都达到最优，并给出由列数直接计算最小权重的公式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jia-Ying Lee",
+          "Chia-An Liu"
+        ],
+        "locator": "Section 2, Conjecture 2.5 and Remark 2.6, printed p. 11. See the abstract and Section 4 for the bounded definition.",
+        "path": "README.md",
+        "prior_credit": "Jia-Ying Lee and Chia-An Liu proposed the equality in Conjecture 2.5 and established its upper bound in Theorem 2.4. TrureTuring proves the equality for every positive width in D5.S3.Combinatorics.Graph.Domination.LeeLiuThreeRowIntegerDomination.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "f45dca987def579bb08e6c877a69cd89b8b5c57b",
+        "sha256": "cea333aa08ce06983cd37923f9d2a6b556644914e243b45ea5ab0d6226bbba49"
+      },
+      "state": "preparing",
+      "target_digest": "a1452fa4a066f962f49dfd1387bb6177495f6eb9267fc88dac33e08a7d0c4226"
+    }
+  }
 }
